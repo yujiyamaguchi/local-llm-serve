@@ -1,0 +1,166 @@
+# llama.cpp OpenAI 互換サーバ（Docker）用プロファイル。
+# 使い方: uv run llm-serve --help
+#
+# コンテナ名はプロジェクト横断の local-llm-*。
+# ポートはプロファイルごとに固定（クライアントが直書きしやすいように）。
+
+profiles:
+  gemma4-e4b-q4km:
+    container_name: local-llm-gemma4-e4b
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    default_host_port: 8000
+    container_port: 8080
+    hf_repo: ggml-org/gemma-4-E4B-it-GGUF
+    hf_gguf_file: gemma-4-E4B-it-Q4_K_M.gguf
+    openai_model_id: ggml-org/gemma-4-E4B-it-GGUF
+    llama_server_extra_args:
+      - "-ngl"
+      - "99"
+      - "-c"
+      - "8192"
+      - "--jinja"
+
+  gemma4-e4b-q8:
+    container_name: local-llm-gemma4-e4b-q8
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    default_host_port: 8002
+    container_port: 8080
+    hf_repo: ggml-org/gemma-4-E4B-it-GGUF
+    hf_gguf_file: gemma-4-E4B-it-Q8_0.gguf
+    openai_model_id: ggml-org/gemma-4-E4B-it-GGUF
+    llama_server_extra_args:
+      - "-ngl"
+      - "99"
+      - "-c"
+      - "8192"
+      - "--jinja"
+
+  gemma4-26b-a4b-q4:
+    container_name: local-llm-gemma4-26b
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    default_host_port: 8003
+    container_port: 8080
+    hf_repo: ggml-org/gemma-4-26B-A4B-it-GGUF
+    hf_gguf_file: gemma-4-26B-A4B-it-Q4_K_M.gguf
+    openai_model_id: ggml-org/gemma-4-26B-A4B-it-GGUF
+    llama_server_extra_args:
+      - "-ngl"
+      - "99"
+      - "-c"
+      - "8192"
+      - "--jinja"
+
+  # ggml-org 26B は Q4/Q8 のみ。Q6 相当の高精度は Q8_0 を使用
+  gemma4-26b-a4b-q6:
+    container_name: local-llm-gemma4-26b-q6
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    default_host_port: 8004
+    container_port: 8080
+    hf_repo: ggml-org/gemma-4-26B-A4B-it-GGUF
+    hf_gguf_file: gemma-4-26B-A4B-it-Q8_0.gguf
+    openai_model_id: ggml-org/gemma-4-26B-A4B-it-GGUF
+    llama_server_extra_args:
+      - "-ngl"
+      - "99"
+      - "-c"
+      - "8192"
+      - "--jinja"
+
+  gemma4-31b-q4:
+    container_name: local-llm-gemma4-31b
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    default_host_port: 8005
+    container_port: 8080
+    hf_repo: ggml-org/gemma-4-31B-it-GGUF
+    hf_gguf_file: gemma-4-31B-it-Q4_K_M.gguf
+    openai_model_id: ggml-org/gemma-4-31B-it-GGUF
+    llama_server_extra_args:
+      - "-ngl"
+      - "99"
+      - "-c"
+      - "8192"
+      - "--jinja"
+
+  qwen3-32b-q4km:
+    container_name: local-llm-qwen3-32b
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    default_host_port: 8006
+    container_port: 8080
+    hf_repo: ggml-org/Qwen3-32B-GGUF
+    hf_gguf_file: Qwen3-32B-Q4_K_M.gguf
+    openai_model_id: ggml-org/Qwen3-32B-GGUF
+    llama_server_extra_args:
+      - "-ngl"
+      - "99"
+      - "-c"
+      - "8192"
+      - "--jinja"
+
+  # ggml-org に Qwen3.5-27B-GGUF は未公開だった時期の代替（unsloth）
+  qwen35-27b-q4km:
+    container_name: local-llm-qwen35-27b
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    default_host_port: 8007
+    container_port: 8080
+    hf_repo: unsloth/Qwen3.5-27B-GGUF
+    hf_gguf_file: Qwen3.5-27B-Q4_K_M.gguf
+    openai_model_id: unsloth/Qwen3.5-27B-GGUF
+    # thinking 制御は: uv run llm-serve start qwen35-27b-q4km --reasoning-budget N
+    llama_server_extra_args:
+      - "-ngl"
+      - "99"
+      - "-c"
+      - "8192"
+      - "--jinja"
+
+  # ggml-org は Q8_0 のみ。VRAM ~32GB 超の可能性あり（軽量試行は 27B を推奨）
+  qwen35-35b-a3b-q8:
+    container_name: local-llm-qwen35-35b
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    default_host_port: 8008
+    container_port: 8080
+    hf_repo: ggml-org/Qwen3.5-35B-A3B-GGUF
+    hf_gguf_file: Qwen3.5-35B-A3B-Q8_0.gguf
+    openai_model_id: ggml-org/Qwen3.5-35B-A3B-GGUF
+    llama_server_extra_args:
+      - "-ngl"
+      - "99"
+      - "-c"
+      - "8192"
+      - "--jinja"
+
+  lfm2-24b-q8:
+    container_name: local-llm-lfm2-24b-q8
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    default_host_port: 8001
+    container_port: 8080
+    hf_repo: LiquidAI/LFM2-24B-A2B-GGUF
+    hf_gguf_file: LFM2-24B-A2B-Q8_0.gguf
+    openai_model_id: LiquidAI/LFM2-24B-A2B-GGUF
+    llama_server_extra_args:
+      - "-ngl"
+      - "99"
+      - "-c"
+      - "8192"
+      - "--jinja"
+
+  # RTX 5090 32GB 向け。GGUF は models/ に置くか symlink（-hfr 直 DL は停滞しやすい）
+  glm-4.7-flash-udq6xl:
+    container_name: local-llm-glm47-flash
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    default_host_port: 8009
+    container_port: 8080
+    hf_repo: unsloth/GLM-4.7-Flash-GGUF
+    hf_gguf_file: GLM-4.7-Flash-UD-Q6_K_XL.gguf
+    host_gguf_path: GLM-4.7-Flash-UD-Q6_K_XL.gguf
+    openai_model_id: model.gguf
+    llama_server_extra_args:
+      - "-ngl"
+      - "99"
+      - "-c"
+      - "8192"
+      - "--jinja"
+      - "--repeat-penalty"
+      - "1.0"
+      - "--min-p"
+      - "0.01"
